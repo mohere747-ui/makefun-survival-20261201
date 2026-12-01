@@ -1,0 +1,87 @@
+/* style.css — Ember Valley. No external fonts or images. Plain static files only. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0a0e1a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f4f9ff;
+  overflow: hidden;
+}
+
+#stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  min-height: 600px;
+}
+
+#header {
+  text-align: center;
+  padding: 10px 0 6px;
+  pointer-events: none;
+  user-select: none;
+}
+
+h1 {
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffd866;
+  text-shadow: 0 2px 12px rgba(255,200,60,0.45);
+}
+
+#sub {
+  font-size: clamp(11px, 1.8vw, 15px);
+  color: #6fa8ff;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+canvas#game {
+  display: block;
+  /* fixed aspect ratio 3:2, scaled to fill the viewport */
+  width: min(960px, 100vw);
+  aspect-ratio: 960 / 640;
+  border: 2px solid #2a3060;
+  border-radius: 6px;
+  box-shadow: 0 0 40px rgba(60,80,180,0.35), 0 0 80px rgba(30,40,120,0.25);
+  cursor: crosshair;
+}
+
+#helps {
+  margin-top: 8px;
+  font-size: clamp(10px, 1.4vw, 13px);
+  color: #8090b8;
+  text-align: center;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.k {
+  color: #ffd866;
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+/* Shot mode: hide header/helps, make canvas fill screen */
+body.shot #stage {
+  height: 100vh;
+}
+body.shot #header,
+body.shot #helps {
+  display: none;
+}
+body.shot canvas#game {
+  width: 100vw;
+  aspect-ratio: unset;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+}

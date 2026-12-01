@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Canvas Test</title></head>
+<body>
+<canvas id="c" width="400" height="300" style="border:2px solid red"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+ctx.fillStyle = '#ff0000';
+ctx.fillRect(0,0,400,300);
+ctx.fillStyle='#fff';
+ctx.font='24px sans-serif';
+ctx.fillText('Hello World', 50, 50);
+console.log('drawn:', c.width, c.height);
+</script>
+</body>
+</html>
